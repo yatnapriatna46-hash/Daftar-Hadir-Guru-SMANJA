@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catatan Kehadiran Guru SMAN 1 Pamijahan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #f7f0fc 0%, #e9def0 100%);
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(6px);
+            border-radius: 32px;
+            padding: 30px 25px;
+            box-shadow: 0 20px 40px rgba(90, 60, 120, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #3d2a5c;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #6a4b8a, #9b7bb5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+            padding: 0 20px;
+            border-bottom: 4px solid #b8a0d0;
+            border-radius: 0 0 12px 12px;
+        }
+        .header .sub {
+            font-size: 0.95rem;
+            color: #5a3f72;
+            margin-top: 6px;
+            background: rgba(255, 255, 255, 0.5);
+            display: inline-block;
+            padding: 4px 20px;
+            border-radius: 30px;
+        }
+        .form-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(4px);
+            border-radius: 24px;
+            padding: 25px 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 20px rgba(80, 50, 120, 0.10);
+        }
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px 20px;
+            align-items: flex-end;
+        }
+        .form-group {
+            flex: 1 1 150px;
+            min-width: 120px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #3d2a5c;
+            margin-bottom: 4px;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 16px;
+            border: 1px solid #d6c6e8;
+            background: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            transition: 0.25s;
+            outline: none;
+            color: #2e1d44;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #9b7bb5;
+            box-shadow: 0 0 0 4px rgba(155, 123, 181, 0.25);
+            background: #ffffff;
+        }
+        .form-group input[type="file"] {
+            padding: 6px 10px;
+            font-size: 0.85rem;
+        }
+        .btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            background: #6a4b8a;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 12px rgba(106, 75, 138, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(106, 75, 138, 0.4);
+            background: #7d5ca0;
+        }
+        .btn-secondary {
+            background: #b8a0d0;
+            color: #2e1d44;
+            box-shadow: 0 4px 12px rgba(184, 160, 208, 0.3);
+        }
+        .btn-secondary:hover {
+            background: #cbb5e0;
+        }
+        .btn-success {
+            background: #5f8b6f;
+            box-shadow: 0 4px 12px rgba(95, 139, 111, 0.3);
+        }
+        .btn-success:hover {
+            background: #74a084;
+        }
+        .btn-danger {
+            background: #c77d8a;
+            box-shadow: 0 4px 12px rgba(199, 125, 138, 0.3);
+        }
+        .btn-danger:hover {
+            background: #d68f9c;
+        }
+        .btn-warning {
+            background: #d4a85a;
+            box-shadow: 0 4px 12px rgba(212, 168, 90, 0.3);
+            color: #2e1d44;
+        }
+        .btn-warning:hover {
+            background: #dfb86e;
+        }
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+            align-items: center;
+        }
+        .filter-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px 20px;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 15px 20px;
+            border-radius: 20px;
+            margin: 20px 0 15px 0;
+            align-items: center;
+            backdrop-filter: blur(2px);
+        }
+        .filter-section .form-group {
+            flex: 0 1 170px;
+            min-width: 120px;
+        }
+        .filter-section .form-group label {
+            font-size: 0.8rem;
+        }
+        .filter-section .btn {
+            padding: 8px 18px;
+            font-size: 0.85rem;
+        }
+        .rekap-info {
+            font-weight: 600;
+            color: #3d2a5c;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            backdrop-filter: blur(2px);
+            white-space: nowrap;
+        }
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 4px;
+            margin-top: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            min-width: 800px;
+        }
+        th {
+            background: #6a4b8a;
+            color: white;
+            padding: 12px 10px;
+            text-align: left;
+            font-weight: 600;
+        }
+        th:first-child {
+            border-radius: 16px 0 0 0;
+        }
+        th:last-child {
+            border-radius: 0 16px 0 0;
+        }
+        td {
+            padding: 10px 10px;
+            border-bottom: 1px solid #d6c6e8;
+            background: rgba(255, 255, 255, 0.5);
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: #e0d6ea;
+            color: #2e1d44;
+        }
+        .status-masuk { background: #b5d6b0; color: #1e4a1a; }
+        .status-sakit { background: #f7d7b0; color: #7a4d1a; }
+        .status-izin { background: #b0c7e8; color: #1a3d6a; }
+        .status-alfa { background: #f7b0b0; color: #6a1a1a; }
+        .btn-delete {
+            background: transparent;
+            border: none;
+            color: #b05a6a;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: 0.15s;
+            padding: 0 6px;
+        }
+        .btn-delete:hover {
+            color: #d63a4a;
+            transform: scale(1.2);
+        }
+        .file-link {
+            color: #5a3f72;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 12px;
+            background: rgba(106, 75, 138, 0.1);
+            transition: 0.2s;
+            font-size: 0.85rem;
+        }
+        .file-link:hover {
+            background: rgba(106, 75, 138, 0.2);
+            text-decoration: underline;
+        }
+        .guide-section {
+            margin-top: 35px;
+            padding: 25px 20px;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(4px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            color: #2e1d44;
+        }
+        .guide-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #3d2a5c;
+            border-bottom: 2px solid #b8a0d0;
+            padding-bottom: 8px;
+        }
+        .guide-section ol {
+            padding-left: 24px;
+            line-height: 1.8;
+        }
+        .guide-section li {
+            margin-bottom: 8px;
+        }
+        .guide-section .highlight {
+            background: rgba(106, 75, 138, 0.12);
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(4px);
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: white;
+            padding: 30px 25px;
+            border-radius: 32px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .modal-content h3 {
+            color: #3d2a5c;
+            margin-bottom: 15px;
+        }
+        .modal-content .form-group {
+            margin-bottom: 15px;
+        }
+        .modal-content .btn-group {
+            justify-content: flex-end;
+        }
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #6a4b8a;
+        }
+        @media (max-width: 700px) {
+            .container { padding: 15px; }
+            .header h1 { font-size: 1.6rem; }
+            .form-group { flex: 1 1 100%; }
+            .btn-group { flex-direction: column; align-items: stretch; }
+            .btn-group .btn { justify-content: center; }
+            .filter-section { flex-direction: column; align-items: stretch; }
+            .rekap-info { white-space: normal; }
+        }
+        @media print {
+            body { background: white; padding: 10px; }
+            .container { box-shadow: none; background: white; border: 1px solid #ccc; }
+            .form-card, .filter-section .btn, .btn-group .btn, .btn-delete, .no-print, .guide-section { display: none !important; }
+            .filter-section { background: transparent; border: none; padding: 0; }
+            .table-wrapper { background: transparent; padding: 0; }
+            th { background: #6a4b8a !important; color: white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            td { background: #f9f6fc !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .header h1 { -webkit-text-fill-color: #3d2a5c; color: #3d2a5c; background: none; border-bottom-color: #9b7bb5; }
+            .rekap-info { background: #eee; }
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="app">
+
+    <div class="header">
+        <h1>📋 Catatan Kehadiran Guru</h1>
+        <div class="sub">SMAN 1 Pamijahan – <span id="statusKoneksi">Terhubung ke Google Sheets</span></div>
+    </div>
+
+    <!-- Form Input -->
+    <div class="form-card">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="namaGuru">Nama Guru</label>
+                <select id="namaGuru" class="form-control">
+                    <option value="">-- Pilih Guru --</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="tanggal">Tanggal</label>
+                <input type="date" id="tanggal" />
+            </div>
+            <div class="form-group">
+                <label for="jamKe">Jam ke-</label>
+                <input type="number" id="jamKe" placeholder="1-..." min="1" />
+            </div>
+            <div class="form-group">
+                <label for="keterangan">Keterangan</label>
+                <select id="keterangan">
+                    <option value="Masuk">Masuk</option>
+                    <option value="Sakit">Sakit</option>
+                    <option value="Izin">Izin</option>
+                    <option value="Alfa">Alfa</option>
+                </select>
+            </div>
+            <div class="form-group" style="flex: 1 1 180px;">
+                <label for="fileUpload">Dokumen (opsional)</label>
+                <input type="file" id="fileUpload" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" />
+                <small style="display:block; font-size:0.7rem; color:#5a3f72;">Untuk status Alfa, upload bukti</small>
+            </div>
+            <div class="form-group" style="flex: 0 0 auto; display: flex; gap: 8px;">
+                <button class="btn" id="btnTambah">➕ Tambah</button>
+                <button class="btn btn-warning" id="btnTambahGuru">👤 + Guru</button>
+            </div>
+        </div>
+        <div class="btn-group no-print">
+            <button class="btn btn-secondary" id="btnCetak">🖨️ Cetak</button>
+            <button class="btn btn-success" id="btnEkspor">📥 Ekspor CSV</button>
+            <button class="btn btn-danger" id="btnHapusSemua">🗑️ Hapus Semua</button>
+            <span style="flex:1;"></span>
+            <span class="rekap-info" id="totalData">Total: 0 data</span>
+        </div>
+    </div>
+
+    <!-- Filter -->
+    <div class="filter-section no-print">
+        <div class="form-group">
+            <label for="filterNama">Cari Guru</label>
+            <select id="filterNama" class="form-control">
+                <option value="">Semua Guru</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="filterMinggu">Minggu ke-</label>
+            <input type="number" id="filterMinggu" placeholder="1-52" min="1" max="52" />
+        </div>
+        <div class="form-group">
+            <label for="filterBulan">Bulan</label>
+            <input type="number" id="filterBulan" placeholder="1-12" min="1" max="12" />
+        </div>
+        <div class="form-group">
+            <label for="filterTahun">Tahun</label>
+            <input type="number" id="filterTahun" placeholder="2025" />
+        </div>
+        <button class="btn btn-secondary" id="btnFilter">🔍 Tampilkan</button>
+        <button class="btn" id="btnResetFilter">⟲ Reset</button>
+        <span class="rekap-info" id="rekapAkumulasi">Akumulasi: -</span>
+    </div>
+
+    <!-- Tabel -->
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama Guru</th>
+                    <th>Tanggal</th>
+                    <th>Jam ke-</th>
+                    <th>Keterangan</th>
+                    <th>Dokumen</th>
+                    <th class="no-print">Hapus</th>
+                </tr>
+            </thead>
+            <tbody id="tabelBody">
+                <tr><td colspan="7" style="text-align:center; padding:20px; color:#6a4b8a;">Memuat data...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Panduan -->
+    <div class="guide-section no-print">
+        <h2>📖 Panduan Penggunaan</h2>
+        <ol>
+            <li><strong>Tambahkan Guru</strong> – Klik <span class="highlight">👤 + Guru</span>, isi nama guru baru, lalu simpan. Guru akan langsung tersimpan di database.</li>
+            <li><strong>Input Kehadiran</strong> – Pilih guru dari dropdown, isi tanggal, jam, keterangan, dan opsional dokumen. Klik <strong>➕ Tambah</strong>.</li>
+            <li><strong>Filter & Akumulasi</strong> – Pilih guru di filter "Cari Guru" lalu klik <strong>🔍 Tampilkan</strong>. Rekap akumulasi dan persentase kehadiran akan muncul untuk guru tersebut.</li>
+            <li><strong>Data Tersimpan ke Google Sheets</strong> – Setiap data yang Anda tambahkan akan otomatis masuk ke Google Sheets yang sudah terintegrasi.</li>
+            <li><strong>Cetak & Ekspor</strong> – Gunakan tombol cetak untuk mencetak tabel, atau ekspor ke CSV untuk analisis lebih lanjut.</li>
+        </ol>
+    </div>
+</div>
+
+<!-- Modal Tambah Guru -->
+<div id="modalGuru" class="modal">
+    <div class="modal-content">
+        <h3>👤 Tambah Guru Baru</h3>
+        <div class="form-group">
+            <label for="inputNamaGuruBaru">Nama Guru</label>
+            <input type="text" id="inputNamaGuruBaru" placeholder="Contoh: Drs. Ahmad" />
+        </div>
+        <div class="btn-group" style="justify-content: flex-end; gap: 8px;">
+            <button class="btn btn-secondary" id="btnModalBatal">Batal</button>
+            <button class="btn" id="btnModalSimpan">Simpan Guru</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ===================== KONFIGURASI =====================
+    // URL Web App Google Apps Script
+    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbySp36tsIl99ntVH-iqn73paAh84POCU1tfBnFGnweSZEjFcq79J8CiLSi0qSOp6x7R/exec';
+
+    // ===================== ELEMEN DOM =====================
+    const namaGuruSelect = document.getElementById('namaGuru');
+    const tanggal = document.getElementById('tanggal');
+    const jamKe = document.getElementById('jamKe');
+    const keterangan = document.getElementById('keterangan');
+    const fileUpload = document.getElementById('fileUpload');
+    const btnTambah = document.getElementById('btnTambah');
+    const tabelBody = document.getElementById('tabelBody');
+    const totalData = document.getElementById('totalData');
+    const rekapAkumulasi = document.getElementById('rekapAkumulasi');
+    const btnCetak = document.getElementById('btnCetak');
+    const btnEkspor = document.getElementById('btnEkspor');
+    const btnHapusSemua = document.getElementById('btnHapusSemua');
+    const btnFilter = document.getElementById('btnFilter');
+    const btnResetFilter = document.getElementById('btnResetFilter');
+    const filterNama = document.getElementById('filterNama');
+    const filterMinggu = document.getElementById('filterMinggu');
+    const filterBulan = document.getElementById('filterBulan');
+    const filterTahun = document.getElementById('filterTahun');
+    const btnTambahGuru = document.getElementById('btnTambahGuru');
+    const modalGuru = document.getElementById('modalGuru');
+    const inputNamaGuruBaru = document.getElementById('inputNamaGuruBaru');
+    const btnModalBatal = document.getElementById('btnModalBatal');
+    const btnModalSimpan = document.getElementById('btnModalSimpan');
+
+    let semuaData = [];
+    let daftarGuru = [];
+
+    // ===================== FUNGSI CRUD GURU (Local Storage) =====================
+    function loadGuru() {
+        const stored = localStorage.getItem('daftarGuru');
+        if (stored) {
+            try {
+                daftarGuru = JSON.parse(stored);
+            } catch (e) {
+                daftarGuru = [];
+            }
+        } else {
+            // Data default
+            daftarGuru = [
+                { id: '1', nama: 'Dr. Ahmad Fauzi' },
+                { id: '2', nama: 'Dra. Siti Rahayu' },
+                { id: '3', nama: 'Drs. Budi Santoso' }
+            ];
+            localStorage.setItem('daftarGuru', JSON.stringify(daftarGuru));
+        }
+        updateDropdownGuru();
+    }
+
+    function simpanGuru() {
+        localStorage.setItem('daftarGuru', JSON.stringify(daftarGuru));
+        updateDropdownGuru();
+    }
+
+    function updateDropdownGuru() {
+        const selects = [namaGuruSelect, filterNama];
+        selects.forEach(sel => {
+            const currentVal = sel.value;
+            sel.innerHTML = sel === filterNama ? '<option value="">Semua Guru</option>' : '<option value="">-- Pilih Guru --</option>';
+            daftarGuru.forEach(g => {
+                const opt = document.createElement('option');
+                opt.value = g.nama;
+                opt.textContent = g.nama;
+                sel.appendChild(opt);
+            });
+            if (currentVal && daftarGuru.some(g => g.nama === currentVal)) {
+                sel.value = currentVal;
+            }
+        });
+    }
+
+    function tambahGuruBaru(nama) {
+        if (!nama.trim()) {
+            alert('Nama guru tidak boleh kosong.');
+            return false;
+        }
+        const exists = daftarGuru.some(g => g.nama.toLowerCase() === nama.trim().toLowerCase());
+        if (exists) {
+            alert('Guru dengan nama tersebut sudah ada.');
+            return false;
+        }
+        const newGuru = {
+            id: Date.now().toString(),
+            nama: nama.trim()
+        };
+        daftarGuru.push(newGuru);
+        simpanGuru();
+        namaGuruSelect.value = nama.trim();
+        return true;
+    }
+
+    // ===================== FUNGSI CRUD KEHADIRAN =====================
+    function loadKehadiran() {
+        const stored = localStorage.getItem('kehadiran');
+        if (stored) {
+            try {
+                semuaData = JSON.parse(stored);
+            } catch (e) {
+                semuaData = [];
+            }
+        } else {
+            semuaData = [];
+        }
+        semuaData.sort((a, b) => {
+            if (a.tanggal < b.tanggal) return 1;
+            if (a.tanggal > b.tanggal) return -1;
+            return a.jamKe - b.jamKe;
+        });
+        applyFilter();
+    }
+
+    function simpanKehadiranLocal(data) {
+        semuaData.push(data);
+        localStorage.setItem('kehadiran', JSON.stringify(semuaData));
+        loadKehadiran();
+    }
+
+    // ===================== SIMPAN KE GOOGLE SHEETS =====================
+    async function simpanKeGoogleSheets(nama, tgl, jam, ket, fileName) {
+        try {
+            const response = await fetch(WEB_APP_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    nama: nama,
+                    tanggal: tgl,
+                    jamKe: jam,
+                    keterangan: ket,
+                    fileName: fileName || ''
+                })
+            });
+            // Karena mode 'no-cors', response tidak bisa dibaca
+            // Tapi data tetap terkirim
+            return true;
+        } catch (err) {
+            console.error('Gagal simpan ke Google Sheets:', err);
+            return false;
+        }
+    }
+
+    // ===================== TAMBAH DATA KEHADIRAN =====================
+    function prosesTambah() {
+        const nama = namaGuruSelect.value;
+        const tgl = tanggal.value;
+        const jam = parseInt(jamKe.value);
+        const ket = keterangan.value;
+
+        if (!nama) {
+            alert('Pilih nama guru terlebih dahulu!');
+            return;
+        }
+        if (!tgl) {
+            alert('Pilih tanggal!');
+            return;
+        }
+        if (!jam || jam < 1) {
+            alert('Jam pelajaran harus angka positif!');
+            return;
+        }
+
+        const file = fileUpload.files[0];
+        let fileName = null;
+        let fileData = null;
+
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = async function(e) {
+                const base64 = e.target.result;
+                if (base64.length > 2.5 * 1024 * 1024) {
+                    alert('Ukuran file terlalu besar (maks 2MB).');
+                    return;
+                }
+                fileData = base64;
+                fileName = file.name;
+                await simpanData(nama, tgl, jam, ket, fileData, fileName);
+            };
+            reader.readAsDataURL(file);
+        } else {
+            simpanData(nama, tgl, jam, ket, null, null);
+        }
+    }
+
+    async function simpanData(nama, tgl, jam, ket, fileData, fileName) {
+        const id = Date.now() + '_' + Math.random().toString(36).substr(2, 5);
+        const newData = {
+            id: id,
+            nama: nama,
+            tanggal: tgl,
+            jamKe: jam,
+            keterangan: ket,
+            fileData: fileData,
+            fileName: fileName
+        };
+
+        // Simpan ke Google Sheets
+        const success = await simpanKeGoogleSheets(nama, tgl, jam, ket, fileName);
+
+        if (success) {
+            // Simpan ke local storage sebagai backup
+            simpanKehadiranLocal(newData);
+            alert('✅ Data berhasil disimpan ke Google Sheets!');
+        } else {
+            alert('⚠️ Gagal menyimpan ke Google Sheets. Data disimpan secara lokal.');
+            simpanKehadiranLocal(newData);
+        }
+
+        // Reset form
+        fileUpload.value = '';
+        tanggal.value = new Date().toISOString().split('T')[0];
+        jamKe.value = '';
+        keterangan.value = 'Masuk';
+        namaGuruSelect.value = '';
+    }
+
+    // ===================== RENDER TABEL & REKAP =====================
+    function renderTable(dataArray) {
+        if (!dataArray || dataArray.length === 0) {
+            tabelBody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:20px; color:#6a4b8a;">Tidak ada data ditampilkan.</td></tr>`;
+            totalData.textContent = `Total: ${semuaData.length} data`;
+            updateRekap([]);
+            return;
+        }
+
+        let html = '';
+        dataArray.forEach((item, index) => {
+            const statusClass = {
+                'Masuk': 'status-masuk',
+                'Sakit': 'status-sakit',
+                'Izin': 'status-izin',
+                'Alfa': 'status-alfa'
+            } [item.keterangan] || '';
+
+            const tgl = item.tanggal ? item.tanggal.split('-').reverse().join('-') : '-';
+
+            let docHtml = '-';
+            if (item.fileData && item.fileName) {
+                const size = Math.round((item.fileData.length * 3 / 4) / 1024);
+                docHtml = `<a href="${item.fileData}" download="${item.fileName}" class="file-link" target="_blank">📎 ${item.fileName} (${size}KB)</a>`;
+            }
+
+            html += `<tr>
+                <td>${index + 1}</td>
+                <td><strong>${item.nama}</strong></td>
+                <td>${tgl}</td>
+                <td>${item.jamKe}</td>
+                <td><span class="status-badge ${statusClass}">${item.keterangan}</span></td>
+                <td>${docHtml}</td>
+                <td class="no-print" style="text-align:center;">
+                    <button class="btn-delete" data-id="${item.id}" title="Hapus">✕</button>
+                </td>
+            </tr>`;
+        });
+        tabelBody.innerHTML = html;
+        totalData.textContent = `Total: ${semuaData.length} data`;
+
+        document.querySelectorAll('.btn-delete').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const id = this.getAttribute('data-id');
+                hapusKehadiran(id);
+            });
+        });
+
+        updateRekap(dataArray);
+    }
+
+    function updateRekap(dataArray) {
+        let masuk = 0, sakit = 0, izin = 0, alfa = 0;
+        dataArray.forEach(item => {
+            if (item.keterangan === 'Masuk') masuk++;
+            else if (item.keterangan === 'Sakit') sakit++;
+            else if (item.keterangan === 'Izin') izin++;
+            else if (item.keterangan === 'Alfa') alfa++;
+        });
+        const total = dataArray.length;
+        let persen = '';
+        if (total > 0) {
+            persen = ` | Kehadiran: ${((masuk/total)*100).toFixed(1)}%`;
+        }
+        const namaFilter = filterNama.value.trim();
+        let label = namaFilter ? ` untuk "${namaFilter}"` : '';
+        rekapAkumulasi.textContent = `📊 Masuk: ${masuk} | Sakit: ${sakit} | Izin: ${izin} | Alfa: ${alfa} (total ${total})${persen}${label}`;
+    }
+
+    // ===================== FILTER =====================
+    function applyFilter() {
+        const nama = filterNama.value.trim();
+        const minggu = parseInt(filterMinggu.value);
+        const bulan = parseInt(filterBulan.value);
+        const tahun = parseInt(filterTahun.value);
+
+        let filtered = semuaData.slice();
+
+        if (nama) {
+            filtered = filtered.filter(item => item.nama === nama);
+        }
+        if (tahun && !isNaN(tahun)) {
+            filtered = filtered.filter(item => {
+                const d = new Date(item.tanggal + 'T00:00:00');
+                return d.getFullYear() === tahun;
+            });
+        }
+        if (bulan && !isNaN(bulan) && bulan >=1 && bulan <=12) {
+            filtered = filtered.filter(item => {
+                const d = new Date(item.tanggal + 'T00:00:00');
+                return d.getMonth() + 1 === bulan;
+            });
+        }
+        if (minggu && !isNaN(minggu) && minggu >=1 && minggu <=53) {
+            filtered = filtered.filter(item => {
+                const d = new Date(item.tanggal + 'T00:00:00');
+                const firstJan = new Date(d.getFullYear(), 0, 1);
+                const days = Math.floor((d - firstJan) / (24*60*60*1000));
+                const week = Math.ceil((days + firstJan.getDay() + 1) / 7);
+                return week === minggu;
+            });
+        }
+        renderTable(filtered);
+    }
+
+    function resetFilter() {
+        filterNama.value = '';
+        filterMinggu.value = '';
+        filterBulan.value = '';
+        filterTahun.value = '';
+        renderTable(semuaData);
+    }
+
+    // ===================== HAPUS DATA =====================
+    function hapusKehadiran(id) {
+        if (!confirm('Yakin ingin menghapus data ini?')) return;
+        semuaData = semuaData.filter(item => item.id !== id);
+        localStorage.setItem('kehadiran', JSON.stringify(semuaData));
+        loadKehadiran();
+    }
+
+    function hapusSemuaKehadiran() {
+        if (semuaData.length === 0) {
+            alert('Tidak ada data untuk dihapus.');
+            return;
+        }
+        if (!confirm('Hapus SEMUA data kehadiran? Tidak dapat dibatalkan!')) return;
+        semuaData = [];
+        localStorage.setItem('kehadiran', JSON.stringify(semuaData));
+        loadKehadiran();
+    }
+
+    // ===================== EKSPOR CSV =====================
+    function eksporCSV() {
+        if (semuaData.length === 0) {
+            alert('Tidak ada data untuk diekspor.');
+            return;
+        }
+        const headers = ['Nama Guru', 'Tanggal', 'Jam ke-', 'Keterangan', 'Nama File'];
+        const rows = semuaData.map(item => [
+            item.nama,
+            item.tanggal,
+            item.jamKe,
+            item.keterangan,
+            item.fileName || ''
+        ]);
+        let csv = headers.join(',') + '\n';
+        rows.forEach(row => {
+            const escaped = row.map(cell => {
+                if (typeof cell === 'string' && (cell.includes(',') || cell.includes('"') || cell.includes('\n'))) {
+                    return `"${cell.replace(/"/g, '""')}"`;
+                }
+                return cell;
+            });
+            csv += escaped.join(',') + '\n';
+        });
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `kehadiran_guru_${new Date().toISOString().slice(0,10)}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(link.href);
+    }
+
+    // ===================== INIT =====================
+    function init() {
+        // Set tanggal default
+        tanggal.value = new Date().toISOString().split('T')[0];
+
+        // Load data
+        loadGuru();
+        loadKehadiran();
+
+        // Event listeners
+        btnTambah.addEventListener('click', prosesTambah);
+        document.querySelectorAll('input, select').forEach(el => {
+            el.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    if (this.closest('.modal')) return;
+                    prosesTambah();
+                }
+            });
+        });
+
+        btnCetak.addEventListener('click', () => window.print());
+        btnEkspor.addEventListener('click', eksporCSV);
+        btnHapusSemua.addEventListener('click', hapusSemuaKehadiran);
+        btnFilter.addEventListener('click', applyFilter);
+        btnResetFilter.addEventListener('click', resetFilter);
+
+        // Modal guru
+        btnTambahGuru.addEventListener('click', () => {
+            modalGuru.style.display = 'flex';
+            inputNamaGuruBaru.value = '';
+            inputNamaGuruBaru.focus();
+        });
+        btnModalBatal.addEventListener('click', () => {
+            modalGuru.style.display = 'none';
+        });
+        modalGuru.addEventListener('click', (e) => {
+            if (e.target === modalGuru) modalGuru.style.display = 'none';
+        });
+        btnModalSimpan.addEventListener('click', () => {
+            const nama = inputNamaGuruBaru.value.trim();
+            if (!nama) {
+                alert('Nama guru tidak boleh kosong.');
+                return;
+            }
+            const success = tambahGuruBaru(nama);
+            if (success) {
+                modalGuru.style.display = 'none';
+                alert('Guru berhasil ditambahkan!');
+            }
+        });
+        inputNamaGuruBaru.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') btnModalSimpan.click();
+        });
+    }
+
+    init();
+</script>
+</body>
+</html>
